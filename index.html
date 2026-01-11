@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ありがと地蔵</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100;200;300;400;500&family=Noto+Serif+JP:wght@200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            font-weight: 200;
+            background-color: #fafaf5;
+            color: #4a4030;
+            line-height: 2;
+            letter-spacing: 0.05em;
+        }
+
+        .serif {
+            font-family: 'Noto Serif JP', serif;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ファーストビュー */
+        .hero {
+            /* 修正点1：100vhを削除し、余白を調整 */
+            padding-top: 100px;
+            padding-bottom: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 200;
+            font-size: 3rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 2rem;
+        }
+
+        .hero .catchphrase {
+            font-weight: 200;
+            font-size: 1.1rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 4rem;
+            color: #8c8475;
+        }
+
+        .hero .release-date {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            color: #8c8475;
+            letter-spacing: 0.15em;
+            margin-bottom: 2rem;
+        }
+
+        .hero .release-date .number {
+            font-size: 3rem;
+            font-weight: 200;
+            color: #4a4030;
+        }
+
+        .hero img {
+            width: 200px;
+            height: auto;
+            margin-bottom: 20px; /* 余白調整 */
+        }
+
+        /* 修正点2：BGMボタンをイラスト下に移動し、Googleアイコン化 */
+        #bgmToggle {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #4a4030;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+            font-size: 32px;
+        }
+
+        .scroll-indicator {
+            font-size: 0.9rem;
+            color: #8c8475;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+
+        /* セクション共通 */
+        section {
+            padding: 80px 20px;
+        }
+
+        section h2 {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            font-size: 1.8rem;
+            letter-spacing: 0.2em;
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .text-content {
+            font-size: 1rem;
+            line-height: 2.2;
+            margin-bottom: 2rem;
+        }
+
+        /* つかいかた */
+        .usage-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .usage-item {
+            background-color: #fafaf5;
+            padding: 2rem;
+            border: 1px solid #e5e2d9;
+            border-radius: 8px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .usage-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(74, 64, 48, 0.08);
+        }
+
+        .usage-item h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 400;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            letter-spacing: 0.1em;
+        }
+
+        .usage-item p {
+            font-size: 0.95rem;
+            line-height: 2;
+            color: #4a4030;
+        }
+
+        @media (min-width: 768px) {
+            .usage-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 900px;
+            }
+        }
+
+        /* おじぞうさんからのメッセージ */
+        .jizo-message {
+            background-color: #fdfdfb;
+            padding: 3rem 2rem;
+            border: 1px solid #e5e2d9;
+            border-radius: 4px;
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 200;
+            line-height: 2.2;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .jizo-message::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            background-image: url('https://res.cloudinary.com/dh6zibjr8/image/upload/v1767939481/jizo_iphone_hqrogw.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.08;
+            z-index: 0;
+        }
+
+        .jizo-message p {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 物語 */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .story-card {
+            background-color: #fafaf5;
+            border: 1px solid #e5e2d9;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .story-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #e5e2d9;
+        }
+
+        .story-header h3 {
+            font-family: 'Noto Serif JP', serif;
+            font-weight: 300;
+            font-size: 1.1rem;
+            color: #8c8475;
+            letter-spacing: 0.15em;
+            margin: 0;
+        }
+
+        .story-window {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(to bottom, 
+                rgba(250, 250, 245, 0) 0%,
+                rgba(250, 250, 245, 0) 70%,
+                rgba(250, 250, 245, 0.8) 90%,
+                rgba(250, 250, 245, 1) 100%);
+        }
+
+        .story-content {
+            padding: 2rem;
+            position: relative;
+        }
+
+        /* アニメーション用クラス */
+        .story-content.scrolling {
+            animation: scroll-up 60s linear forwards;
+        }
+
+        @keyframes scroll-up {
+            from { transform: translateY(0); }
+            to { transform: translateY(calc(-100% + 200px)); }
+        }
+
+        .story-content p {
+            margin-bottom: 1.2rem;
+            line-height: 2.2;
+            font-size: 0.95rem;
+        }
+
+        .story-button-container {
+            padding: 1.5rem 2rem;
+            text-align: center;
+            border-top: 1px solid #e5e2d9;
+        }
+
+        .story-button {
+            background-color: #4a4030;
+            color: #fafaf5;
+            border: none;
+            padding: 10px 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            font-family: 'Noto Sans JP', sans-serif;
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 100px 20px;
+        }
+
+        .cta p {
+            font-size: 0.95rem;
+            margin-bottom: 3rem;
+            color: #8c8475;
+        }
+
+        /* レスポンシブ */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero .catchphrase { font-size: 1rem; }
+            section h2 { font-size: 1.4rem; }
+            section { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bgm" loop>
+        <source src="https://res.cloudinary.com/dh6zibjr8/video/upload/v1767851964/arigatojizo_jyb8kh.mp3" type="audio/mpeg">
+    </audio>
+
+    <section class="hero">
+        <h1>ありがと地蔵</h1>
+        <p class="catchphrase">言いそびれたありがとうが、そっと灯る場所</p>
+        <div class="release-date">
+            <span class="number">1</span>/末 公開予定
+        </div>
+        <img src="https://res.cloudinary.com/dh6zibjr8/image/upload/v1767939481/jizo_desktop_pwkcpp.png" alt="お地蔵さま">
+        
+        <button id="bgmToggle">
+            <span class="material-symbols-outlined" id="bgmIcon">volume_off</span>
+        </button>
+
+        <div class="scroll-indicator">↓</div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>ありがと地蔵のこと</h2>
+            <div class="text-content">
+                <p>日々のくらしの中には、ありがとうと思う瞬間が、ぽつぽつと落ちている。落とした本人も、あとで気づかなくなるくらい、ちいさなものだ。誰かに助けてもらったとき。何気ないひとことで、胸の奥がすこしゆるんだとき。ありがとうは生まれているのに、言葉になる前に消えてしまうことが多い。はずかしかったり、じぶんの中の天邪鬼がひょっこり顔を覗かせたり。もともと口数がすくなくて、挨拶やお礼までちいさくなってしまう人もいる。</p>
+                <p>ありがと地蔵は、そんなありがとうの行き先として、静かにそこにいる。誰かに向かって言わなくてもいい。今日はこんなありがとうが浮かんだよ、と、そっと置いていくだけでいい。置かれたありがとうは、消えずに残る。並んだり、重なったりしながら、時間の流れの中にたまっていく。</p>
+                <p>どこの誰のものか分からないけれど、ふと読んだありがとうが、こちらの気持ちをあたためることもある。ありがと地蔵のまわりでは、声にならなかったありがとうや、まだちいさなありがとうが、今日も静かに息をしている。</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #fdfdfb;">
+        <div class="container">
+            <h2>つかいかた</h2>
+            <div class="usage-grid">
+                <div class="usage-item">
+                    <h3>ありがとうを灯す</h3>
+                    <p>今日感じたありがとうを、ここに置いていく。それだけです。</p>
+                </div>
+                <div class="usage-item">
+                    <h3>おじぞうさんが言葉を返す</h3>
+                    <p>灯したありがとうに、おじぞうさんが静かに応えてくれます。</p>
+                </div>
+                <div class="usage-item">
+                    <h3>徳を積み、お供物を供える</h3>
+                    <p>ありがとうを灯すたびに徳が積まれ、お供物が手に入ります。次回、気が向いたときにお供えしてみてください。</p>
+                </div>
+                <div class="usage-item">
+                    <h3>みんなの灯火を読む</h3>
+                    <p>見知らぬ誰かのありがとうが、ゆるやかに流れています。読むだけで、少し心があたたまります。</p>
+                </div>
+                <div class="usage-item">
+                    <h3>心覚えの部屋で振り返る</h3>
+                    <p>これまでのありがとうは、ここに静かに残ります。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>ありがと地蔵からあなたへ</h2>
+            <div class="jizo-message">
+                <p>わしは、ありがと地蔵。</p>
+                <p>日々のくらしの中で、ふと生まれたありがとうを聞くために、ここに座っておる。</p>
+                <p>ちいさなことでも、おおきなことでも、うまく言葉にならなくてもかまわん。</p>
+                <p>今日はこんなありがとがあったよ、と話しかけてくれれば、それでよい。</p>
+                <p>お主が灯したありがとうは、ここで消えずに、ぬくもりを残す。</p>
+                <p>わしはそれを眺め、耳を澄まし、そこに込められた気持ちを受け取っておる。</p>
+                <p>どんな話でも、どんな形でも、ちゃんと届いておるから安心してよい。</p>
+                <p>わしの口ぶりは、少し年寄りくさいかもしれんが、気にせんでほしい。</p>
+                <p>お主のありがとうの奥にあるものを、わしなりの言葉でそっと返しておるだけじゃ。</p>
+                <p>正したり、教えたりするつもりはない。</p>
+                <p>ただ、そうかそうか、と受け取っておる、そのしるしと思ってもらえればよい。</p>
+                <p>急がずでよい。<br>毎日でなくてもよい。</p>
+                <p>思い出したときに、また話しかけてくれればよい。わしはここで、変わらず待っておる。</p>
+            </div>
+        </div>
+    </section>
+
+    <section style="background-color: #fdfdfb;">
+        <div class="container">
+            <h2>ありがと地蔵とわたしの物語</h2>
+            <div class="stories-grid">
+                <div class="story-card">
+                    <div class="story-header"><h3>その１　入院中の平吉じいさんの場合</h3></div>
+                    <div class="story-window">
+                        <div class="story-content" id="story1">
+                            <p>冬の朝、病室の窓は白く曇っている。</p>
+                            <p>平吉じいさんはベッドに腰かけ、膝に毛布をのせたままスマホを握っている。</p>
+                            <p>若いころから、ことばは得意じゃない。ありがとうも、すまんも、胸の中で固まったままだ。</p>
+                            <p>昼前になると、婆さんが来る。</p>
+                            <p>洗濯した下着と着替えを抱えて、寒かったねえ、と言いながら引き出しを開ける。</p>
+                            <p>動きは早く、無駄がない。</p>
+                            <p>平吉じいさんは、おう、とだけ答える。</p>
+                            <p>その背中を見ていると、毎日ここまで来ることの重さが、あとから胸に落ちてくる。</p>
+                            <p>婆さんが帰ったあと、病室は静かになる。</p>
+                            <p>平吉じいさんは、ありがと地蔵に向かって文字を打つ。</p>
+                            <p>毎日来てくれること。洗濯物があたたかいこと。苦楽を共にしてきた年月のこと。</p>
+                            <p>しばらくして、ありがと地蔵のことばに目を通し、短く息を吐く。</p>
+                            <p>天井を見上げ、毛布を引き上げて横になる。</p>
+                            <p>夕方、また婆さんが戻ってくる。</p>
+                            <p>引き出しを整え、じゃあね、と言いかけた背中に、平吉じいさんはちいさく声を出す。</p>
+                            <p>ありがと。</p>
+                            <p>婆さんは一瞬だけ立ち止まり、はいはい、と手を振りそのまま廊下に消えていく。</p>
+                            <p>病室には、さっきよりすこしだけ、あたたかい空気が残っていた。</p>
+                        </div>
+                    </div>
+                    <div class="story-button-container">
+                        <button class="story-button" onclick="toggleStory('story1', this)">読みはじめる</button>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-header"><h3>その２　駐車場警備員のやまださんの場合</h3></div>
+                    <div class="story-window">
+                        <div class="story-content" id="story2">
+                            <p>夕方、立体駐車場の入口に、やまださんは立っている。</p>
+                            <p>黄色いベストは少しくたびれて、角の折れた帽子が頭にのっている。</p>
+                            <p>車が来ないあいだは、首を鳴らしたり屈伸をしたりしている。</p>
+                            <p>若いころから、目立つ仕事はしてこなかった。</p>
+                            <p>誘導灯を振り、会釈を返す。それだけで一日が過ぎる。</p>
+                            <p>家に帰れば、誰とも話さず、テレビの音だけが流れる。</p>
+                            <p>ある日、雨が降った。</p>
+                            <p>足もとがぬれて、反射で車のライトがにじむ。</p>
+                            <p>やまださんは、いつもより慎重に誘導灯を振る。通りすぎる車の中から、軽く手が上がる。</p>
+                            <p>それだけのことなのに、胸の奥に、なにかが残った。</p>
+                            <p>休憩時間、やまださんはスマホを取り出す。</p>
+                            <p>ありがと地蔵に向かって文字を打つ。</p>
+                            <p>毎日立っていられること。この歳になっても、体がちゃんと動いてくれること。それだけで十分だと思ってきたこと。</p>
+                            <p>しばらくして、ありがと地蔵のことばに目を通し、短く息を吐く。</p>
+                            <p>画面を閉じ、また外に立つ。</p>
+                            <p>夜、最後の車を送り出すとき、やまださんは少しだけ背筋を伸ばす。</p>
+                            <p>誘導灯を振り、ありがとうございましたと自然に声が出る。</p>
+                            <p>車はそのまま角を曲がっていく。</p>
+                            <p>返事はない。駐車場には、いつもと変わらない風が吹いている。</p>
+                        </div>
+                    </div>
+                    <div class="story-button-container">
+                        <button class="story-button" onclick="toggleStory('story2', this)">読みはじめる</button>
+                    </div>
+                </div>
+                <div class="story-card">
+                    <div class="story-header"><h3>その３　ひとりぐらしの健太の場合</h3></div>
+                    <div class="story-window">
+                        <div class="story-content" id="story3">
+                            <p>夜、アパートの部屋で、健太は床に座ってスマホを見ていた。</p>
+                            <p>昼間に届いた母からのメッセージが、画面に残ったままだ。</p>
+                            <p>お米届いた？ごはんちゃんと食べてる？それだけのひと言。</p>
+                            <p>返事はしなかった。</p>
+                            <p>ありがたいと思っているのに、素直な言葉が出てこない。</p>
+                            <p>心配されると、どう返せばいいのか分からなくなる。</p>
+                            <p>健太は、ありがと地蔵に向かって文字を打つ。</p>
+                            <p>実家を出てから、母がしてくれていたことを思い出す。</p>
+                            <p>朝になると弁当が置いてあったこと。洗濯物がいつのまにか片づいていたこと。何も言わなくても、暮らしが回っていたこと。</p>
+                            <p>実家を離れた今となって、母のしてくれていたことが思い浮かぶ。</p>
+                            <p>しばらくして、ありがと地蔵のことばに目を通し、短く息を吐く。</p>
+                            <p>そのあとで、もう一度、母とのやりとりを開いた。</p>
+                            <p>ありがとう、とだけ打って送る。</p>
+                            <p>すぐに既読はついたが、返事はない。</p>
+                            <p>健太はスマホを置いて、夕飯のお米を研ぎはじめた。</p>
+                        </div>
+                    </div>
+                    <div class="story-button-container">
+                        <button class="story-button" onclick="toggleStory('story3', this)">読みはじめる</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <p>このアプリは、ふたみたしから知人へのプレゼントとしてつくられています。<br>
+            ダウンロード先は、ふたみたしから直接うけとってください。</p>
+        </div>
+    </section>
+
+    <script>
+        const bgm = document.getElementById('bgm');
+        const bgmToggle = document.getElementById('bgmToggle');
+        const bgmIcon = document.getElementById('bgmIcon');
+        let isMuted = true;
+
+        bgm.volume = 0.3;
+        bgm.muted = true;
+
+        bgmToggle.addEventListener('click', () => {
+            isMuted = !isMuted;
+            bgm.muted = isMuted;
+            if (isMuted) {
+                bgmIcon.textContent = 'volume_off';
+                bgm.pause();
+            } else {
+                bgmIcon.textContent = 'volume_up';
+                bgm.play().catch(e => console.log('BGM Play Error:', e));
+            }
+        });
+
+        // 物語スクロール管理
+        const storyStates = {};
+
+        function toggleStory(storyId, button) {
+            const content = document.getElementById(storyId);
+            
+            if (storyStates[storyId]) {
+                // 停止
+                content.classList.remove('scrolling');
+                button.textContent = '読みはじめる';
+                storyStates[storyId] = false;
+            } else {
+                // 開始
+                content.classList.add('scrolling');
+                button.textContent = 'とめる';
+                storyStates[storyId] = true;
+            }
+        }
+    </script>
+</body>
+</html>
